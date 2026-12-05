@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolt 360 Progress — Eng Yao & Chee Ling</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --ink:#1e293b; --mut:#64748b; --bg:#f1f5f9; --card:#fff; --ey:#2563eb; --cl:#db2777;
+          --good:#16a34a; --warn:#d97706; --bad:#dc2626; }
+  * { box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; background:var(--bg); color:var(--ink); }
+  header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { margin:0 0 4px; font-size:1.5rem; }
+  header p { margin:0; opacity:.85; font-size:.9rem; }
+  main { max-width:1000px; margin:0 auto; padding:20px; }
+  .person-tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:.78rem; color:#fff; }
+  h2 { font-size:1.15rem; margin:28px 0 10px; }
+  .card { background:var(--card); border-radius:12px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .stat { text-align:center; }
+  .stat .v { font-size:1.35rem; font-weight:700; }
+  .stat .l { font-size:.75rem; color:var(--mut); }
+  .delta-up { color:var(--bad); font-size:.8rem; } .delta-down { color:var(--good); font-size:.8rem; }
+  .delta-good { color:var(--good); font-size:.8rem; } .delta-bad { color:var(--bad); font-size:.8rem; }
+  .chart-wrap { position:relative; height:280px; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  th,td { padding:7px 8px; text-align:left; border-bottom:1px solid #e2e8f0; }
+  th { color:var(--mut); font-weight:600; font-size:.78rem; text-transform:uppercase; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .pill { padding:2px 8px; border-radius:10px; font-size:.72rem; font-weight:600; }
+  .pill.ok { background:#dcfce7; color:var(--good); } .pill.hi { background:#fee2e2; color:var(--bad); }
+  .pill.mid { background:#fef3c7; color:var(--warn); }
+  ul { margin:6px 0; padding-left:20px; } li { margin:5px 0; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px){ .two-col { grid-template-columns:1fr; } }
+  footer { text-align:center; color:var(--mut); font-size:.78rem; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>💪 Evolt 360 Body Scan Progress</h1>
+  <p>Eng Yao &amp; Chee Ling · Anytime Fitness Aljunied · 6 Oct → 5 Dec 2026 (2 months of training 3–4×/week)</p>
+</header>
+<main>
+
+<!-- ============ ENG YAO ============ -->
+<h2><span class="person-tag" style="background:var(--ey)">Eng Yao</span> — 5 Dec 2026 <span style="font-weight:400;color:var(--mut);font-size:.85rem">(171 cm, 38 y/o)</span></h2>
+<div class="card">
+  <div class="grid">
+    <div class="stat"><div class="v">70.2</div><div class="l">Weight kg</div><div class="delta-good">▼ 2.9 kg</div></div>
+    <div class="stat"><div class="v">22.6%</div><div class="l">Body Fat</div><div class="delta-good">▼ 2.4 pts</div></div>
+    <div class="stat"><div class="v">15.9</div><div class="l">Fat Mass kg</div><div class="delta-good">▼ 2.4 kg</div></div>
+    <div class="stat"><div class="v">10</div><div class="l">Visceral Level</div><div class="delta-good">▼ 1</div></div>
+    <div class="stat"><div class="v">54.3</div><div class="l">Lean Mass kg</div><div class="delta-bad">▼ 0.5</div></div>
+    <div class="stat"><div class="v">30.2</div><div class="l">Skeletal Muscle kg</div><div class="delta-bad">▼ 0.1</div></div>
+    <div class="stat"><div class="v">7.2</div><div class="l">BWI Score</div><div class="delta-good">▲ 0.3</div></div>
+    <div class="stat"><div class="v">39</div><div class="l">Bio Age</div><div class="delta-good">▼ 1 yr</div></div>
+  </div>
+  <div class="chart-wrap"><canvas id="chEy"></canvas></div>
+  <table>
+    <tr><th>Metric</th><th>6 Oct</th><th>5 Dec</th><th>Target range</th><th>Status</th></tr>
+    <tr><td>Lean Body Mass</td><td class="num">54.8</td><td class="num">54.3</td><td>47.7–58.3</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Skeletal Muscle Mass</td><td class="num">30.3</td><td class="num">30.2</td><td>26.7–32.6</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Protein</td><td class="num">—</td><td class="num">11.2</td><td>9.6–11.8</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Total Body Water</td><td class="num">—</td><td class="num">39.1</td><td>34.8–42.6</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Visceral Fat Area</td><td class="num">—</td><td class="num">98 cm²</td><td>50–100</td><td><span class="pill mid">Top of range</span></td></tr>
+    <tr><td>Body Fat Mass</td><td class="num">18.3</td><td class="num">15.9</td><td>9.0–13.6</td><td><span class="pill hi">High</span></td></tr>
+    <tr><td>Body Fat %</td><td class="num">25.0</td><td class="num">22.6</td><td>15–20</td><td><span class="pill hi">High</span></td></tr>
+    <tr><td>Visceral Fat Level</td><td class="num">11</td><td class="num">10</td><td>&lt; 10</td><td><span class="pill hi">Over range</span></td></tr>
+    <tr><td>BMR / TEE</td><td class="num">1553 / 2391</td><td class="num">1542 / 2374</td><td>—</td><td></td></tr>
+  </table>
+</div>
+
+<!-- ============ CHEE LING ============ -->
+<h2><span class="person-tag" style="background:var(--cl)">Chee Ling</span> — 5 Dec 2026 <span style="font-weight:400;color:var(--mut);font-size:.85rem">(154 cm, 39 y/o)</span></h2>
+<div class="card">
+  <div class="grid">
+    <div class="stat"><div class="v">60.2</div><div class="l">Weight kg</div><div class="delta-good">▼ 1.7 kg</div></div>
+    <div class="stat"><div class="v">29.4%</div><div class="l">Body Fat</div><div class="delta-bad">▲ 0.3 pts</div></div>
+    <div class="stat"><div class="v">17.7</div><div class="l">Fat Mass kg</div><div class="delta-good">▼ 0.3 kg</div></div>
+    <div class="stat"><div class="v">7</div><div class="l">Visceral Level</div><div class="delta-good">Balanced</div></div>
+    <div class="stat"><div class="v">42.5</div><div class="l">Lean Mass kg</div><div class="delta-bad">▼ 1.4</div></div>
+    <div class="stat"><div class="v">23.5</div><div class="l">Skeletal Muscle kg</div><div class="delta-bad">▼ 0.7</div></div>
+    <div class="stat"><div class="v">7.7</div><div class="l">BWI Score</div><div class="l">unchanged</div></div>
+    <div class="stat"><div class="v">38</div><div class="l">Bio Age</div><div class="l">vs 39 actual</div></div>
+  </div>
+  <div class="chart-wrap"><canvas id="chCl"></canvas></div>
+  <table>
+    <tr><th>Metric</th><th>6 Oct</th><th>5 Dec</th><th>Target range</th><th>Status</th></tr>
+    <tr><td>Lean Body Mass</td><td class="num">43.9</td><td class="num">42.5</td><td>35.3–43.1</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Skeletal Muscle Mass</td><td class="num">24.2</td><td class="num">23.5</td><td>19.6–24.0</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Protein</td><td class="num">—</td><td class="num">8.5</td><td>6.9–8.5</td><td><span class="pill mid">Bottom of range</span></td></tr>
+    <tr><td>Mineral</td><td class="num">—</td><td class="num">3.4</td><td>2.6–3.2</td><td><span class="pill hi">High</span></td></tr>
+    <tr><td>Total Body Water</td><td class="num">—</td><td class="num">30.6</td><td>25.8–31.5</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>Body Fat Mass</td><td class="num">18.0</td><td class="num">17.7</td><td>10.5–15.7</td><td><span class="pill hi">High</span></td></tr>
+    <tr><td>Body Fat %</td><td class="num">29.1</td><td class="num">29.4</td><td>20–30</td><td><span class="pill ok">Optimal (near top)</span></td></tr>
+    <tr><td>Visceral Fat Level</td><td class="num">—</td><td class="num">7</td><td>—</td><td><span class="pill ok">Balanced</span></td></tr>
+    <tr><td>Visceral Fat Area</td><td class="num">50 cm²</td><td class="num">52 cm²</td><td>40–80</td><td><span class="pill ok">Optimal</span></td></tr>
+    <tr><td>BMR / TEE</td><td class="num">—</td><td class="num">1288 / 1983</td><td>—</td><td></td></tr>
+  </table>
+</div>
+
+<!-- ============ ANALYSIS ============ -->
+<h2>🔍 Strengths &amp; Weaknesses</h2>
+<div class="two-col">
+  <div class="card">
+    <span class="person-tag" style="background:var(--ey)">Eng Yao</span>
+    <h3 style="color:var(--good);font-size:.95rem">Strengths</h3>
+    <ul>
+      <li><b>Real fat loss:</b> −2.4 kg fat mass, −2.4 pts BF% in 2 months while keeping muscle.</li>
+      <li><b>Muscle preserved:</b> SMM essentially flat (30.3 → 30.2) despite the cut — excellent.</li>
+      <li><b>Everything else optimal:</b> protein, minerals, body water all in range.</li>
+      <li><b>Bio age down 1 year</b>, BWI up 6.9 → 7.2.</li>
+    </ul>
+    <h3 style="color:var(--bad);font-size:.95rem">Weaknesses</h3>
+    <ul>
+      <li><b>Visceral fat level 10 — over range.</b> VFA 98 cm² is at the very top of its range. This is the #1 health priority.</li>
+      <li><b>Fat % still high</b> (22.6 vs 15–20 target) — about 3.5 kg fat to lose to reach ~18%.</li>
+      <li><b>The dinner-skip experiment backfired:</b> 68.7 kg on 2 Dec rebounded to 70.2 in 3 days (water/glycogen, not real fat gain — but extreme cuts cost muscle and trigger rebound).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="person-tag" style="background:var(--cl)">Chee Ling</span>
+    <h3 style="color:var(--good);font-size:.95rem">Strengths</h3>
+    <ul>
+      <li><b>Belly fat is healthy:</b> visceral level 7, VFA 52 cm² — comfortably optimal.</li>
+      <li><b>Body fat % in range</b> (29.4 vs 20–30) and bio age younger than real age.</li>
+      <li><b>Steady loss:</b> −1.7 kg without ever dipping out of optimal ranges.</li>
+    </ul>
+    <h3 style="color:var(--bad);font-size:.95rem">Weaknesses</h3>
+    <ul>
+      <li><b>Losing more muscle than fat:</b> −1.4 kg lean vs only −0.3 kg fat since Oct. BF% actually ticked up. This is the key thing to fix.</li>
+      <li><b>Protein at the bottom</b> of its range — not enough raw material to keep muscle on a deficit.</li>
+      <li><b>Fat mass still high</b> (17.7 vs 10.5–15.7 target) — ~2 kg to go.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>📋 Recommendations — What To Do Better</h2>
+<div class="two-col">
+  <div class="card">
+    <span class="person-tag" style="background:var(--ey)">Eng Yao</span>
+    <ul>
+      <li><b>Drop the dinner-skipping.</b> Eat ~1,900–2,000 kcal every day (TEE 2,374 − ~400). Slow and steady beats crash-and-rebound.</li>
+      <li><b>Protein 130–140 g/day</b> (~1.9 g/kg) to protect muscle while cutting.</li>
+      <li><b>Lift heavy 3×/week</b> with progressive overload — squats, presses, rows. Muscle is why your SMM held.</li>
+      <li><b>Add 2×/week cardio</b> (30–40 min zone 2 or intervals) — the most effective lever for visceral fat specifically.</li>
+      <li><b>Goal:</b> visceral level &lt; 10 and BF% ~18% by Chinese New Year — that's ~3.5 kg fat, very doable at 0.4–0.5 kg/week.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="person-tag" style="background:var(--cl)">Chee Ling</span>
+    <ul>
+      <li><b>Stop the aggressive cut.</b> Eat ~1,700–1,800 kcal (TEE 1,983 − small deficit). Your deficit is eating muscle.</li>
+      <li><b>Protein 90–95 g/day</b> (~1.6 g/kg) — currently too low; this is the single biggest fix.</li>
+      <li><b>Strength train 2–3×/week</b> — make resistance the priority, cardio the supplement. Recomposition, not just weight loss.</li>
+      <li><b>Don't panic about the scale.</b> With protein + lifting, weight may barely move while fat drops and muscle returns — judge by the scan, not the scale.</li>
+      <li><b>Goal:</b> hold lean mass ≥ 43 kg while fat drops 17.7 → ~15 kg over the next 2 months.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>📅 Next scan</h2>
+<div class="card" style="text-align:center">
+  Re-scan around <b>2 Jan 2027</b> (4 weeks). Judge progress on fat mass and lean mass, not weight alone.
+</div>
+
+<footer>Data from Evolt 360 scans · Anytime Fitness Aljunied · Charts: weight, body fat %, lean mass, visceral level</footer>
+</main>
+
+<script>
+const ey = {
+  d:["6 Oct","23 Oct","31 Oct","3 Nov","17 Nov","27 Nov","2 Dec","5 Dec"],
+  w:[73.1,71.5,70.5,70.4,69.2,69.7,68.7,70.2],
+  bf:[25.0,23.9,24.7,23.2,22.4,22.7,23.0,22.6],
+  lbm:[54.8,54.4,53.1,54.1,53.7,53.9,52.9,54.3],
+  vfa:[11,11,11,10,10,10,10,10] };
+const cl = {
+  d:["6 Oct","24 Oct","3 Nov","17 Nov","5 Dec"],
+  w:[61.9,61.9,61.3,60.7,60.2],
+  bf:[29.1,29.6,26.6,27.5,29.4],
+  lbm:[43.9,43.6,45.0,44.0,42.5],
+  vfa:[null,8,5,6,7] };
+function mk(id,p,color){
+  new Chart(document.getElementById(id),{ type:'line',
+    data:{ labels:p.d, datasets:[
+      {label:'Weight (kg)',data:p.w,borderColor:color,backgroundColor:color,tension:.3,yAxisID:'y'},
+      {label:'Lean mass (kg)',data:p.lbm,borderColor:'#16a34a',backgroundColor:'#16a34a',tension:.3,yAxisID:'y'},
+      {label:'Body fat %',data:p.bf,borderColor:'#f59e0b',backgroundColor:'#f59e0b',tension:.3,yAxisID:'y1'} ]},
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      scales:{ y:{position:'left',title:{display:true,text:'kg'}},
+               y1:{position:'right',title:{display:true,text:'%'},grid:{drawOnChartArea:false}} } } });
+}
+mk('chEy',ey,'#2563eb'); mk('chCl',cl,'#db2777');
+</script>
+</body>
+</html>
